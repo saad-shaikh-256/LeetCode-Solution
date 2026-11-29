@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <title>Codepost | LeetCode Social Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">&lt;/&gt;</span><span>codepost</span></a>
+    <span class="top-note">A little progress, worth sharing.</span>
+    <a class="repo-link" href="https://github.com/saad-shaikh-256/LeetCode-Solution" target="_blank" rel="noreferrer">View repository ↗</a>
+  </header>
+
+  <main class="workspace">
+    <section class="intro">
+      <div class="eyebrow"><span></span> LEETCODE · SOCIAL CARD STUDIO</div>
+      <h1>Turn solved problems<br><em>into something shareable.</em></h1>
+      <p>Pick a solution from your repository, shape the story, and export a clean code card for LinkedIn.</p>
+    </section>
+
+    <div class="studio">
+      <section class="controls">
+        <div class="section-heading"><div><span class="step">01</span><h2>Build your card</h2></div><span class="live-dot">LIVE PREVIEW</span></div>
+
+        <label class="field-label" for="problemSelect">Choose a solved problem</label>
+        <div class="select-wrap">
+          <select id="problemSelect"><option value="">Loading your solutions…</option></select>
+          <span class="select-icon">⌄</span>
+        </div>
+        <p class="helper" id="repoStatus">Connecting to your public GitHub repository…</p>
+
+        <div class="field-grid">
+          <div><label class="field-label" for="problemNumber">Problem number</label><input id="problemNumber" placeholder="1"></div>
+          <div><label class="field-label" for="difficulty">Difficulty</label>
+            <select id="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
+          </div>
+        </div>
+        <label class="field-label" for="problemTitle">Problem title</label>
+        <input id="problemTitle" placeholder="Two Sum">
+        <div class="field-grid">
+          <div><label class="field-label" for="language">Language</label><select id="language"><option>JavaScript</option><option>TypeScript</option><option>Python</option><option>Java</option><option>C++</option><option>Other</option></select></div>
+          <div><label class="field-label" for="handle">Your name / handle</label><input id="handle" value="Saad Shaikh"></div>
+        </div>
+        <label class="field-label" for="caption">Post note <span class="optional">OPTIONAL</span></label>
+        <input id="caption" placeholder="Another problem solved. One step at a time.">
+        <label class="field-label" for="codeInput">Solution code</label>
+        <textarea id="codeInput" spellcheck="false" placeholder="Choose a problem above or paste your solution here…"></textarea>
+        <div class="editor-footer"><span id="lineCount">0 lines</span><span>Code is rendered locally</span></div>
+        <div class="actions">
+          <button class="button button-primary" id="downloadBtn"><span>↓</span> Export PNG</button>
+          <button class="button button-secondary" id="copyBtn">Copy post caption</button>
+        </div>
+        <p class="helper" id="actionStatus" aria-live="polite">Export size: 1080 × 1350 px · LinkedIn portrait</p>
+      </section>
+
+      <section class="preview-section">
+        <div class="section-heading"><div><span class="step">02</span><h2>Preview</h2></div><span class="preview-size">1080 × 1350</span></div>
+        <div class="preview-stage">
+          <div class="social-card" id="socialCard">
+            <div class="card-topline"><span class="card-brand"><b>&lt;/&gt;</b> CODE / LOG</span><span class="card-index">PROBLEM <span id="previewNumber">001</span></span></div>
+            <div class="card-title-block">
+              <div class="card-kicker">TODAY'S SOLUTION</div>
+              <h2 id="previewTitle">A problem worth solving.</h2>
+              <div class="meta-row"><span class="difficulty-pill medium" id="previewDifficulty">MEDIUM</span><span class="language-label" id="previewLanguage">JAVASCRIPT</span></div>
+            </div>
+            <div class="code-window">
+              <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span id="previewFilename">solution.js</span><span class="window-status">● SOLVED</span></div>
+              <div class="code-body" id="previewCode"><span class="placeholder-code">// Your solution will appear here</span></div>
+            </div>
+            <div class="card-bottom">
+              <p id="previewCaption">Consistency is built one problem at a time.</p>
+              <div class="card-footer"><span id="previewHandle">SAAD SHAIKH</span><span>LEARN · BUILD · REPEAT <b>↗</b></span></div>
+            </div>
+            <div class="card-accent"></div>
+          </div>
+        </div>
+        <p class="preview-hint">Your exported image uses this exact layout. Long solutions are automatically fitted to the card.</p>
+      </section>
+    </div>
+    <footer>Made for the process, not just the streak. <span>CODEPOST / 001</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
