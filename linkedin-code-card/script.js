@@ -105,42 +105,54 @@ function getPostCaption() {
   return `Problem solved: ${number ? "#" + number + " · " : ""}${title} ( ${difficulty} ).\n\nWorking through problems one solution at a time. Every challenge is a chance to improve problem-solving, sharpen fundamentals, and stay consistent.\n\n${url ? url + "\n\n" : ""}#LeetCode #ProblemSolving #JavaScript #CodingJourney #100DaysOfCode`;
 }
 
+function copyComputedStyles(source, target) {
+  const computed = getComputedStyle(source);
+  let style = "";
+  for (const property of computed) style += property + ":" + computed.getPropertyValue(property) + ";";
+  target.setAttribute("style", style);
+  for (let i = 0; i < source.children.length; i++) {
+    if (target.children[i]) copyComputedStyles(source.children[i], target.children[i]);
+  }
+}
+
 async function downloadCard() {
   const button = $("downloadBtn");
   button.disabled = true; button.textContent = "Preparing image…";
   try {
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
-    const canvas = document.createElement("canvas");
-    canvas.width = 1080; canvas.height = 1350;
-    const ctx = canvas.getContext("2d");
-    const scale = canvas.width / 432;
-    const card = $("socialCard");
-    const rect = card.getBoundingClientRect();
-    const clone = card.cloneNode(true);
-    clone.style.width = "432px"; clone.style.height = "540px"; clone.style.position = "fixed";
-    clone.style.left = "-10000px"; clone.style.top = "0"; clone.style.maxHeight = "none";
-    document.body.appendChild(clone);
-    const cloneCode = clone.querySelector(".code-body");
-    cloneCode.style.fontSize = "8px";
-    cloneCode.style.overflow = "hidden";
-    const svgText = new XMLSerializer().serializeToString(clone);
-    document.body.removeChild(clone);
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="432" height="540"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml">${svgText}</div></foreignObject></svg>`;
-    const blob = new Blob([svg], {type:"image/svg+xml;charset=utf-8"});
-    const imageUrl = URL.createObjectURL(blob);
+    const original = $("socialCard");
+    const clone = original.cloneNode(true);
+    copyComputedStyles(original, clone);
+    clone.style.width = "432px";
+    clone.style.height = "540px";
+    clone.style.maxHeight = "none";
+    clone.style.position = "static";
+    clone.style.boxShadow = "none";
+    const code = clone.querySelector(".code-body");
+    code.style.fontSize = "8px";
+    code.style.overflow = "hidden";
+    const svgMarkup = new XMLSerializer().serializeToString(clone);
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="1080" height="1350" viewBox="0 0 432 540"><foreignObject x="0" y="0" width="432" height="540"><div xmlns="http://www.w3.org/1999/xhtml">' + svgMarkup + '</div></foreignObject></svg>';
+    const imageUrl = URL.createObjectURL(new Blob([svg], {type:"image/svg+xml;charset=utf-8"}));
     const img = new Image();
     img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080; canvas.height = 1350;
+      const ctx = canvas.getContext("2d");
       ctx.fillStyle = "#f1e9df"; ctx.fillRect(0,0,1080,1350);
       ctx.drawImage(img,0,0,1080,1350);
       URL.revokeObjectURL(imageUrl);
       canvas.toBlob((png) => {
-        if (!png) throw new Error("Image export failed.");
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(png);
-        link.download = `leetcode-${$("problemNumber").value || "solution"}-linkedin.png`;
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-        $("actionStatus").textContent = "Your 1080 × 1350 PNG is ready.";
+        if (!png) {
+          $("actionStatus").textContent = "Image export failed. Try Chrome or Edge.";
+        } else {
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(png);
+          link.download = `leetcode-${$("problemNumber").value || "solution"}-linkedin.png`;
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+          $("actionStatus").textContent = "Your 1080 × 1350 PNG is ready.";
+        }
         button.disabled = false; button.innerHTML = "<span>↓</span> Export PNG";
       }, "image/png");
     };
